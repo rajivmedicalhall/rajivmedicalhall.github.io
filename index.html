@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rajiv Medical Hall — Trusted medical store near Police Station, Bishrampur Block Road. Genuine medicines and healthcare essentials, open daily 6:00 AM – 9:00 PM.">
+    <title>Rajiv Medical Hall | Your Health, Our Priority</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand">
+                <img src="logo.png" alt="Rajiv Medical Hall logo" class="brand-logo" width="44" height="44">
+                <span>
+                    <h1 class="brand-title" data-i18n="brandName">Rajiv Medical Hall</h1>
+                    <span class="brand-sub" data-i18n="brandTagline">Your Health, Our Priority</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <nav id="primaryNav" aria-label="Primary Navigation">
+                <a href="#home" data-i18n="navHome">Home</a>
+                <a href="#services" data-i18n="navServices">Services</a>
+                <a href="#about" data-i18n="navAbout">About</a>
+                <a href="#contact" data-i18n="navContact">Contact</a>
+                <div class="lang-switch" role="group" aria-label="Language switch">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-badge" data-i18n="heroBadge">Open Daily &bull; 6:00 AM – 9:00 PM</span>
+                    <h2 class="hero-heading" data-i18n="heroHeading">Trusted Medicines &amp; Daily Health Care</h2>
+                    <p class="hero-desc" data-i18n="heroDesc">
+                        Rajiv Medical Hall offers genuine medicines and everyday health products for families in Bishrampur, with friendly service and fair prices.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn-primary" data-i18n="heroBtnServices">Our Services</a>
+                        <a href="#contact" class="btn-secondary" data-i18n="heroBtnContact">Visit Our Store</a>
+                    </div>
+                </div>
+
+                <aside class="hero-assurance" aria-label="Quality Assurance">
+                    <h3 data-i18n="trustBoxTitle">Why Customers Trust Us</h3>
+                    <ul class="assurance-list">
+                        <li>
+                            <span class="check-icon" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <div>
+                                <strong data-i18n="trust1Title">Genuine Medicines</strong>
+                                <span data-i18n="trust1Desc">Original products from trusted suppliers</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <div>
+                                <strong data-i18n="trust2Title">Checked Stock</strong>
+                                <span data-i18n="trust2Desc">Every pack is checked before sale</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <div>
+                                <strong data-i18n="trust3Title">Clean &amp; Safe Storage</strong>
+                                <span data-i18n="trust3Desc">Handled carefully in a clean store</span>
+                            </div>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Trust Pillars Strip -->
+        <div class="trust-strip" aria-label="Customer Trust Standards">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <div>
+                        <strong data-i18n="strip1Title">Genuine Products</strong>
+                        <span data-i18n="strip1Desc">Original, sealed packs</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                    </span>
+                    <div>
+                        <strong data-i18n="strip2Title">Safe Storage</strong>
+                        <span data-i18n="strip2Desc">Clean and careful handling</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>
+                    </span>
+                    <div>
+                        <strong data-i18n="strip3Title">Fair Pricing</strong>
+                        <span data-i18n="strip3Desc">Clear and honest billing</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                    <div>
+                        <strong data-i18n="strip4Title">Open Daily</strong>
+                        <span data-i18n="strip4Desc">6:00 AM to 9:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section id="services" class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="servicesEyebrow">Our Services</span>
+                    <h2 data-i18n="servicesTitle">How We Help You</h2>
+                    <p class="section-subtitle" data-i18n="servicesSubtitle">Simple, reliable care for your everyday health needs.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="card service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"/>
+                                <path d="m8.5 8.5 7 7"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="srv1Title">Quality Medicines</h3>
+                        <p data-i18n="srv1Desc">Authentic tablets, syrups, and daily medicines checked for quality.</p>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="srv2Title">Health &amp; Wellness</h3>
+                        <p data-i18n="srv2Desc">First-aid items, personal care, and family health products.</p>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="srv3Title">Helpful Support</h3>
+                        <p data-i18n="srv3Desc">Clear guidance at the counter to help you find what you need.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-white">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="aboutEyebrow">About Us</span>
+                    <h2 data-i18n="aboutTitle">About Rajiv Medical Hall</h2>
+                    <p class="section-subtitle" data-i18n="aboutSubtitle">Serving Bishrampur with care and honesty.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="card">
+                        <h3 data-i18n="storyTitle">Our Story</h3>
+                        <p data-i18n="storyP1">
+                            Opened on 20 January 2026 by Rajiv Ranjan Yadav, Rajiv Medical Hall gives local families easy access to genuine medicines and health products.
+                        </p>
+                        <p class="mb-0" data-i18n="storyP2">
+                            We focus on original stock, a clean store, and respectful service every day.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3 data-i18n="detailsTitle">Store Details</h3>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-key" data-i18n="keyStore">Store Name</span>
+                                <span class="info-val" data-i18n="brandName">Rajiv Medical Hall</span>
+                            </li>
+                            <li>
+                                <span class="info-key" data-i18n="keyOwner">Proprietor</span>
+                                <span class="info-val" data-i18n="valOwner">Rajiv Ranjan Yadav</span>
+                            </li>
+                            <li>
+                                <span class="info-key" data-i18n="keyOpenDate">Established</span>
+                                <span class="info-val" data-i18n="valOpenDate">20 January 2026</span>
+                            </li>
+                            <li>
+                                <span class="info-key" data-i18n="keyTimings">Store Timings</span>
+                                <span class="info-val" data-i18n="valTimings">6:00 AM – 9:00 PM (Daily)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="contactEyebrow">Contact Us</span>
+                    <h2 data-i18n="contactTitle">Visit or Reach Us</h2>
+                    <p class="section-subtitle" data-i18n="contactSubtitle">Find our store, call us, or send a message below.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="card">
+                        <h3 data-i18n="infoTitle">Store Information</h3>
+
+                        <div class="contact-item">
+                            <span class="contact-label" data-i18n="labelPhone">Phone Numbers</span>
+                            <p>
+                                <a href="tel:+916202526393">+91 62025 26393</a><br>
+                                <a href="tel:+919661483872">+91 96614 83872</a>
+                            </p>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-label" data-i18n="labelAddress">Address</span>
+                            <p data-i18n="valAddress">Near Police Station, Bishrampur Block Road</p>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-label" data-i18n="labelHours">Opening Hours</span>
+                            <p data-i18n="valHours">6:00 AM – 9:00 PM (Open Daily)</p>
+                        </div>
+
+                        <div class="contact-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Near+Police+Station+Bishrampur+Block+Road" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="btnMaps">
+                                Open in Google Maps
+                            </a>
+                            <a href="tel:+916202526393" class="btn-outline" data-i18n="btnCall">Call Store</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 data-i18n="formTitle">Send an Enquiry</h3>
+                        <form id="enquiryForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" data-i18n="lblName">Your Name</label>
+                                    <input id="name" name="name" type="text" placeholder="Full name" data-i18n-placeholder="phName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone" data-i18n="lblPhone">Mobile Number</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" data-i18n-placeholder="phPhone" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" data-i18n="lblMessage">Message</label>
+                                <textarea id="message" name="message" placeholder="Write your enquiry..." data-i18n-placeholder="phMessage" rows="4" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary btn-full" data-i18n="btnSubmit">Send Enquiry</button>
+                            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <div>
+                    <strong class="footer-brand" data-i18n="footerBrand">+ Rajiv Medical Hall</strong>
+                    <p class="footer-tagline" data-i18n="footerTagline">Your Health, Our Priority &bull; Genuine Healthcare Store</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home" data-i18n="navHome">Home</a>
+                    <a href="#services" data-i18n="navServices">Services</a>
+                    <a href="#about" data-i18n="navAbout">About</a>
+                    <a href="#contact" data-i18n="navContact">Contact</a>
+                </div>
+            </div>
+            <p class="copyright" data-i18n="copyright">&copy; 2026 Rajiv Medical Hall. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var translations = {
+                en: {
+                    pageTitle: 'Rajiv Medical Hall | Your Health, Our Priority',
+                    brandName: 'Rajiv Medical Hall',
+                    brandTagline: 'Your Health, Our Priority',
+                    navHome: 'Home',
+                    navServices: 'Services',
+                    navAbout: 'About',
+                    navContact: 'Contact',
+                    heroBadge: 'Open Daily • 6:00 AM – 9:00 PM',
+                    heroHeading: 'Trusted Medicines & Daily Health Care',
+                    heroDesc: 'Rajiv Medical Hall offers genuine medicines and everyday health products for families in Bishrampur, with friendly service and fair prices.',
+                    heroBtnServices: 'Our Services',
+                    heroBtnContact: 'Visit Our Store',
+                    trustBoxTitle: 'Why Customers Trust Us',
+                    trust1Title: 'Genuine Medicines',
+                    trust1Desc: 'Original products from trusted suppliers',
+                    trust2Title: 'Checked Stock',
+                    trust2Desc: 'Every pack is checked before sale',
+                    trust3Title: 'Clean & Safe Storage',
+                    trust3Desc: 'Handled carefully in a clean store',
+                    strip1Title: 'Genuine Products',
+                    strip1Desc: 'Original, sealed packs',
+                    strip2Title: 'Safe Storage',
+                    strip2Desc: 'Clean and careful handling',
+                    strip3Title: 'Fair Pricing',
+                    strip3Desc: 'Clear and honest billing',
+                    strip4Title: 'Open Daily',
+                    strip4Desc: '6:00 AM to 9:00 PM',
+                    servicesEyebrow: 'Our Services',
+                    servicesTitle: 'How We Help You',
+                    servicesSubtitle: 'Simple, reliable care for your everyday health needs.',
+                    srv1Title: 'Quality Medicines',
+                    srv1Desc: 'Authentic tablets, syrups, and daily medicines checked for quality.',
+                    srv2Title: 'Health & Wellness',
+                    srv2Desc: 'First-aid items, personal care, and family health products.',
+                    srv3Title: 'Helpful Support',
+                    srv3Desc: 'Clear guidance at the counter to help you find what you need.',
+                    aboutEyebrow: 'About Us',
+                    aboutTitle: 'About Rajiv Medical Hall',
+                    aboutSubtitle: 'Serving Bishrampur with care and honesty.',
+                    storyTitle: 'Our Story',
+                    storyP1: 'Opened on 20 January 2026 by Rajiv Ranjan Yadav, Rajiv Medical Hall gives local families easy access to genuine medicines and health products.',
+                    storyP2: 'We focus on original stock, a clean store, and respectful service every day.',
+                    detailsTitle: 'Store Details',
+                    keyStore: 'Store Name',
+                    keyOwner: 'Proprietor',
+                    valOwner: 'Rajiv Ranjan Yadav',
+                    keyOpenDate: 'Established',
+                    valOpenDate: '20 January 2026',
+                    keyTimings: 'Store Timings',
+                    valTimings: '6:00 AM – 9:00 PM (Daily)',
+                    contactEyebrow: 'Contact Us',
+                    contactTitle: 'Visit or Reach Us',
+                    contactSubtitle: 'Find our store, call us, or send a message below.',
+                    infoTitle: 'Store Information',
+                    labelPhone: 'Phone Numbers',
+                    labelAddress: 'Address',
+                    valAddress: 'Near Police Station, Bishrampur Block Road',
+                    labelHours: 'Opening Hours',
+                    valHours: '6:00 AM – 9:00 PM (Open Daily)',
+                    btnMaps: 'Open in Google Maps',
+                    btnCall: 'Call Store',
+                    formTitle: 'Send an Enquiry',
+                    lblName: 'Your Name',
+                    phName: 'Full name',
+                    lblPhone: 'Mobile Number',
+                    phPhone: '10-digit mobile number',
+                    lblMessage: 'Message',
+                    phMessage: 'Write your enquiry...',
+                    btnSubmit: 'Send Enquiry',
+                    errForm: 'Please fill in your name, mobile number, and message.',
+                    okForm: 'Opening WhatsApp to send your enquiry...',
+                    footerBrand: '+ Rajiv Medical Hall',
+                    footerTagline: 'Your Health, Our Priority • Genuine Healthcare Store',
+                    copyright: '© 2026 Rajiv Medical Hall. All Rights Reserved.'
+                },
+                hi: {
+                    pageTitle: 'राजीव मेडिकल हॉल | आपका स्वास्थ्य, हमारी प्राथमिकता',
+                    brandName: 'राजीव मेडिकल हॉल',
+                    brandTagline: 'आपका स्वास्थ्य, हमारी प्राथमिकता',
+                    navHome: 'होम',
+                    navServices: 'सेवाएँ',
+                    navAbout: 'हमारे बारे में',
+                    navContact: 'संपर्क',
+                    heroBadge: 'प्रतिदिन खुला • सुबह 6:00 – रात 9:00 बजे',
+                    heroHeading: 'विश्वसनीय दवाइयाँ और दैनिक स्वास्थ्य सेवा',
+                    heroDesc: 'राजीव मेडिकल हॉल विश्रामपुर के परिवारों को सही कीमत और विनम्र सेवा के साथ असली दवाइयाँ और दैनिक स्वास्थ्य उत्पाद उपलब्ध कराता है।',
+                    heroBtnServices: 'हमारी सेवाएँ',
+                    heroBtnContact: 'स्टोर पर आएं',
+                    trustBoxTitle: 'ग्राहक हम पर भरोसा क्यों करते हैं',
+                    trust1Title: 'असली दवाइयाँ',
+                    trust1Desc: 'विश्वसनीय आपूर्तिकर्ताओं से प्राप्त असली उत्पाद',
+                    trust2Title: 'जांचा हुआ स्टॉक',
+                    trust2Desc: 'बिक्री से पहले हर पैक की पूरी जांच',
+                    trust3Title: 'स्वच्छ और सुरक्षित रखरखाव',
+                    trust3Desc: 'साफ स्टोर में सावधानीपूर्वक भंडारण',
+                    strip1Title: 'असली उत्पाद',
+                    strip1Desc: 'असली और सीलबंद पैक',
+                    strip2Title: 'सुरक्षित भंडारण',
+                    strip2Desc: 'स्वच्छ और सावधानीपूर्ण रखरखाव',
+                    strip3Title: 'उचित मूल्य',
+                    strip3Desc: 'साफ और ईमानदार बिलिंग',
+                    strip4Title: 'प्रतिदिन खुला',
+                    strip4Desc: 'सुबह 6:00 से रात 9:00 बजे तक',
+                    servicesEyebrow: 'हमारी सेवाएँ',
+                    servicesTitle: 'हम आपकी कैसे मदद करते हैं',
+                    servicesSubtitle: 'आपकी दैनिक स्वास्थ्य आवश्यकताओं के लिए सरल और भरोसेमंद सेवा।',
+                    srv1Title: 'गुणवत्तापूर्ण दवाइयाँ',
+                    srv1Desc: 'गुणवत्ता के लिए जांची गई असली गोलियाँ, सिरप और दैनिक दवाइयाँ।',
+                    srv2Title: 'स्वास्थ्य और देखभाल',
+                    srv2Desc: 'प्राथमिक उपचार सामग्री, व्यक्तिगत देखभाल और पारिवारिक स्वास्थ्य उत्पाद।',
+                    srv3Title: 'सहायक मार्गदर्शन',
+                    srv3Desc: 'काउंटर पर आपकी जरूरत के अनुसार स्पष्ट और सरल सहायता।',
+                    aboutEyebrow: 'हमारे बारे में',
+                    aboutTitle: 'राजीव मेडिकल हॉल के बारे में',
+                    aboutSubtitle: 'देखभाल और ईमानदारी के साथ विश्रामपुर की सेवा में।',
+                    storyTitle: 'हमारी कहानी',
+                    storyP1: '20 जनवरी 2026 को राजीव रंजन यादव द्वारा शुरू किया गया राजीव मेडिकल हॉल स्थानीय परिवारों को आसानी से असली दवाइयाँ और स्वास्थ्य उत्पाद उपलब्ध कराता है।',
+                    storyP2: 'हम हर दिन असली स्टॉक, स्वच्छ स्टोर और सम्मानजनक सेवा पर ध्यान देते हैं।',
+                    detailsTitle: 'स्टोर विवरण',
+                    keyStore: 'स्टोर का नाम',
+                    keyOwner: 'संचालक',
+                    valOwner: 'राजीव रंजन यादव',
+                    keyOpenDate: 'स्थापना तिथि',
+                    valOpenDate: '20 जनवरी 2026',
+                    keyTimings: 'खुलने का समय',
+                    valTimings: 'सुबह 6:00 – रात 9:00 बजे (प्रतिदिन)',
+                    contactEyebrow: 'संपर्क करें',
+                    contactTitle: 'स्टोर पर आएं या संपर्क करें',
+                    contactSubtitle: 'हमारा पता देखें, कॉल करें या नीचे संदेश भेजें।',
+                    infoTitle: 'स्टोर की जानकारी',
+                    labelPhone: 'फ़ोन नंबर',
+                    labelAddress: 'पता',
+                    valAddress: 'थाने के पास, विश्रामपुर ब्लॉक रोड',
+                    labelHours: 'खुलने का समय',
+                    valHours: 'सुबह 6:00 – रात 9:00 बजे (प्रतिदिन खुला)',
+                    btnMaps: 'Google Maps पर देखें',
+                    btnCall: 'स्टोर पर कॉल करें',
+                    formTitle: 'संदेश भेजें',
+                    lblName: 'आपका नाम',
+                    phName: 'पूरा नाम',
+                    lblPhone: 'मोबाइल नंबर',
+                    phPhone: '10 अंकों का मोबाइल नंबर',
+                    lblMessage: 'संदेश',
+                    phMessage: 'अपना संदेश लिखें...',
+                    btnSubmit: 'संदेश भेजें',
+                    errForm: 'कृपया अपना नाम, मोबाइल नंबर और संदेश भरें।',
+                    okForm: 'आपका संदेश भेजने के लिए WhatsApp खोला जा रहा है...',
+                    footerBrand: '+ राजीव मेडिकल हॉल',
+                    footerTagline: 'आपका स्वास्थ्य, हमारी प्राथमिकता • विश्वसनीय मेडिकल स्टोर',
+                    copyright: '© 2026 राजीव मेडिकल हॉल। सर्वाधिकार सुरक्षित।'
+                }
+            };
+
+            var STORAGE_KEY = 'rmh_lang';
+            var currentLang = 'en';
+
+            try {
+                var saved = localStorage.getItem(STORAGE_KEY);
+                if (saved === 'en' || saved === 'hi') {
+                    currentLang = saved;
+                }
+            } catch (err) {}
+
+            var langBtns = document.querySelectorAll('.lang-btn');
+
+            function applyLanguage(lang) {
+                currentLang = lang === 'hi' ? 'hi' : 'en';
+                var dict = translations[currentLang];
+
+                document.documentElement.lang = currentLang;
+                document.title = dict.pageTitle;
+
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                    var key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key] !== undefined) {
+                        el.setAttribute('placeholder', dict[key]);
+                    }
+                });
+
+                langBtns.forEach(function (btn) {
+                    var active = btn.getAttribute('data-lang') === currentLang;
+                    btn.classList.toggle('active', active);
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+
+                var status = document.getElementById('formStatus');
+                if (status) {
+                    status.textContent = '';
+                    status.className = 'form-status';
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, currentLang);
+                } catch (err) {}
+            }
+
+            langBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    applyLanguage(btn.getAttribute('data-lang'));
+                });
+            });
+
+            applyLanguage(currentLang);
+
+            var toggle = document.getElementById('menuToggle');
+            var nav = document.getElementById('primaryNav');
+
+            toggle.addEventListener('click', function () {
+                var isOpen = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            var sections = document.querySelectorAll('main section[id]');
+            var navLinks = nav.querySelectorAll('a');
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            navLinks.forEach(function (a) {
+                                a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-40% 0px -55% 0px' });
+                sections.forEach(function (sec) { observer.observe(sec); });
+            }
+
+            document.getElementById('enquiryForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var dict = translations[currentLang];
+                var name = document.getElementById('name').value.trim();
+                var phone = document.getElementById('phone').value.trim();
+                var message = document.getElementById('message').value.trim();
+                var status = document.getElementById('formStatus');
+
+                if (!name || !phone || !message) {
+                    status.textContent = dict.errForm;
+                    status.className = 'form-status error';
+                    return;
+                }
+
+                status.textContent = dict.okForm;
+                status.className = 'form-status success';
+                var text = encodeURIComponent('Hello Rajiv Medical Hall,\nName: ' + name + '\nPhone: ' + phone + '\nMessage: ' + message);
+                window.open('https://wa.me/916202526393?text=' + text, '_blank', 'noopener,noreferrer');
+                this.reset();
+            });
+        })();
+    </script>
+</body>
+
+</html>
