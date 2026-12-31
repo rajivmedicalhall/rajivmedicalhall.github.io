@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Log In | Rajiv Medical Hall</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="accounts.css">
+</head>
+
+<body class="accounts-page">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand">
+                <img src="../logo.png" alt="Rajiv Medical Hall logo" class="brand-logo" width="44" height="44">
+                <span class="brand-text">
+                    <span class="brand-title">Rajiv Medical Hall</span>
+                    <span class="brand-sub">Admin Portal</span>
+                </span>
+            </a>
+            <div class="header-actions">
+                <a href="../index.html" class="btn-outline btn-sm">Back to Website</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="accounts-main">
+        <div class="container">
+            <div class="login-wrap">
+                <section class="card login-card" id="loginSection">
+                    <h1 class="login-title">Admin Log In</h1>
+                    <p>Sign in to manage medicines and customer orders.</p>
+
+                    <div id="loginStatus" class="status-banner" role="status" aria-live="polite"></div>
+
+                    <form id="loginForm" novalidate>
+                        <div class="form-group">
+                            <label for="emailInput">Email Address</label>
+                            <input type="email" id="emailInput" placeholder="admin@example.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordInput">Password</label>
+                            <div class="password-wrap">
+                                <input type="password" id="passwordInput" placeholder="Enter your password" autocomplete="current-password" required>
+                                <button type="button" id="togglePassword" class="pw-toggle" aria-label="Show password">Show</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="loginButton" class="btn-primary btn-full">Log In</button>
+                    </form>
+
+                    <a href="../index.html" class="back-link">&larr; Return to Rajiv Medical Hall</a>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2026 Rajiv Medical Hall. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="login.js"></script>
+</body>
+
+</html>

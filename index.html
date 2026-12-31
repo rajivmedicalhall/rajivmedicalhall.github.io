@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Rajiv Medical Hall — Trusted medical store in Bisrampur, Sordiha, Jharkhand (near Police Station, Block Road). Genuine medicines and healthcare essentials, open daily 6:00 AM – 9:00 PM.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rajiv Medical Hall | Your Health, Our Priority">
+    <meta property="og:description" content="Trusted medical store in Bisrampur, Sordiha, Jharkhand. Genuine medicines and everyday health care, open daily 6:00 AM – 9:00 PM.">
+    <meta property="og:image" content="https://rajivmedicalhall.github.io/logo.png">
+    <meta property="og:url" content="https://rajivmedicalhall.github.io/">
     <title>Rajiv Medical Hall | Your Health, Our Priority</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,19 +19,21 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
     <!-- Header -->
     <header class="site-header">
         <div class="container header-inner">
             <a href="#home" class="brand">
                 <img src="logo.png" alt="Rajiv Medical Hall logo" class="brand-logo" width="44" height="44">
-                <span>
-                    <h1 class="brand-title" data-i18n="brandName">Rajiv Medical Hall</h1>
+                <span class="brand-text">
+                    <span class="brand-title" data-i18n="brandName">Rajiv Medical Hall</span>
                     <span class="brand-sub" data-i18n="brandTagline">Your Health, Our Priority</span>
                 </span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" data-i18n-aria-label="menuToggleAria" aria-expanded="false" aria-controls="primaryNav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
@@ -34,6 +41,7 @@
             <nav id="primaryNav" aria-label="Primary Navigation">
                 <a href="#home" data-i18n="navHome">Home</a>
                 <a href="#services" data-i18n="navServices">Services</a>
+                <a href="#medicines" data-i18n="navMedicines">Medicines</a>
                 <a href="#about" data-i18n="navAbout">About</a>
                 <a href="#contact" data-i18n="navContact">Contact</a>
                 <div class="lang-switch" role="group" aria-label="Language switch">
@@ -44,24 +52,27 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <span class="hero-badge" data-i18n="heroBadge">Open Daily &bull; 6:00 AM – 9:00 PM</span>
-                    <h2 class="hero-heading" data-i18n="heroHeading">Trusted Medicines &amp; Daily Health Care</h2>
+                    <span class="hero-badge" id="storeHoursBadge">
+                        <span class="status-dot" id="storeStatusDot" aria-hidden="true"></span>
+                        <span id="storeStatusText" data-i18n="heroBadge">Open Daily • 6:00 AM – 9:00 PM</span>
+                    </span>
+                    <h1 class="hero-heading" data-i18n="heroHeading">Trusted Medicines &amp; Daily Health Care</h1>
                     <p class="hero-desc" data-i18n="heroDesc">
                         Rajiv Medical Hall offers genuine medicines and everyday health products for families in Bishrampur, with friendly service and fair prices.
                     </p>
                     <div class="hero-actions">
-                        <a href="#services" class="btn-primary" data-i18n="heroBtnServices">Our Services</a>
-                        <a href="#contact" class="btn-secondary" data-i18n="heroBtnContact">Visit Our Store</a>
+                        <a href="#medicines" class="btn-primary" data-i18n="heroBtnMeds">Browse Medicines</a>
+                        <a href="#contact" class="btn-secondary" data-i18n="heroBtnContact">Visit or Call Store</a>
                     </div>
                 </div>
 
                 <aside class="hero-assurance" aria-label="Quality Assurance">
-                    <h3 data-i18n="trustBoxTitle">Why Customers Trust Us</h3>
+                    <h2 data-i18n="trustBoxTitle">Why Customers Trust Us</h2>
                     <ul class="assurance-list">
                         <li>
                             <span class="check-icon" aria-hidden="true">
@@ -184,8 +195,62 @@
             </div>
         </section>
 
+        <!-- Medicines Catalog Section -->
+        <section id="medicines" class="section-white">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="medsEyebrow">Available Stock</span>
+                    <h2 data-i18n="medsTitle">Available Medicines</h2>
+                    <p class="section-subtitle" data-i18n="medsSubtitle">Search medicines, add to cart, and place your order directly online.</p>
+                </div>
+
+                <div class="medicines-toolbar">
+                    <label for="medicineSearch" class="sr-only" data-i18n="medsSearchLabel">Search medicines</label>
+                    <input type="search" id="medicineSearch" placeholder="Search medicine name or use..." data-i18n-placeholder="medsSearchPh">
+                    <label for="medicineSort" class="sr-only" data-i18n="medsSortLabel">Sort medicines</label>
+                    <select id="medicineSort">
+                        <option value="name-asc" data-i18n="sortName">Name (A–Z)</option>
+                        <option value="price-asc" data-i18n="sortPriceLow">Price: Low to High</option>
+                        <option value="price-desc" data-i18n="sortPriceHigh">Price: High to Low</option>
+                    </select>
+                </div>
+
+                <p id="medicinesCount" class="medicines-count" aria-live="polite"></p>
+                <div id="medicinesState" class="medicines-state" role="status" aria-live="polite">Loading medicines...</div>
+                <div id="medicinesGrid" class="medicines-grid"></div>
+
+                <p class="medicines-help">
+                    <span data-i18n="medsHelpText">Need a medicine not listed here?</span>
+                    <a href="#contact" data-i18n="medsHelpLink">Call or contact us</a>
+                </p>
+
+                <!-- Simple Track Your Order Card -->
+                <div id="track-order" class="card track-card">
+                    <div class="track-header">
+                        <h3 data-i18n="trackTitle">Track Your Order</h3>
+                        <p data-i18n="trackSubtitle">Enter your Order ID and mobile number to check your order status.</p>
+                    </div>
+
+                    <form id="trackOrderForm" class="track-form" novalidate>
+                        <div class="form-group">
+                            <label for="trackCode" data-i18n="trackCodeLbl">Order ID</label>
+                            <input id="trackCode" type="text" placeholder="e.g. RMH-123456" data-i18n-placeholder="trackCodePh" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="trackPhone" data-i18n="trackPhoneLbl">Mobile Number</label>
+                            <input id="trackPhone" type="tel" inputmode="tel" maxlength="15" placeholder="10-digit mobile number" data-i18n-placeholder="coPhonePh" required>
+                        </div>
+                        <button type="submit" id="trackOrderBtn" class="btn-primary" data-i18n="trackBtn">Check Status</button>
+                    </form>
+
+                    <div id="trackStatus" class="form-status" role="status" aria-live="polite"></div>
+                    <div id="trackResult" class="track-result hidden"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- About Section -->
-        <section id="about" class="section-white">
+        <section id="about" class="section-light">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow" data-i18n="aboutEyebrow">About Us</span>
@@ -230,7 +295,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section-light">
+        <section id="contact" class="section-white">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow" data-i18n="contactEyebrow">Contact Us</span>
@@ -261,10 +326,11 @@
                         </div>
 
                         <div class="contact-actions">
-                            <a href="https://maps.app.goo.gl/QmkdXNonfdaXKJMC7?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="btnMaps">
+                            <a href="tel:+916202526393" class="btn-primary" data-i18n="btnCall">Call Store</a>
+                            <a href="https://wa.me/916202526393" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btnWhatsApp">WhatsApp</a>
+                            <a href="https://maps.app.goo.gl/QmkdXNonfdaXKJMC7?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btnMaps">
                                 Open in Google Maps
                             </a>
-                            <a href="tel:+916202526393" class="btn-outline" data-i18n="btnCall">Call Store</a>
                         </div>
                     </div>
 
@@ -273,7 +339,7 @@
                         <form id="enquiryForm" novalidate>
                             <div class="form-group">
                                 <label for="name" data-i18n="lblName">Your Name</label>
-                                <input id="name" name="name" type="text" placeholder="Full name" data-i18n-placeholder="phName" required>
+                                <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" data-i18n-placeholder="phName" required>
                             </div>
 
                             <div class="form-group">
@@ -281,8 +347,8 @@
                                 <textarea id="message" name="message" placeholder="Write your enquiry..." data-i18n-placeholder="phMessage" rows="4" required></textarea>
                             </div>
 
-                            <button type="submit" class="btn-primary btn-full" data-i18n="btnSubmit">Send Enquiry</button>
-                            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                            <button type="submit" class="btn-primary btn-full" data-i18n="btnSubmit">Send on WhatsApp</button>
+                            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
                         </form>
                     </div>
                 </div>
@@ -306,35 +372,128 @@
             <div class="footer-top">
                 <div>
                     <strong class="footer-brand" data-i18n="footerBrand">+ Rajiv Medical Hall</strong>
-                    <p class="footer-tagline" data-i18n="footerTagline">Your Health, Our Priority &bull; Genuine Healthcare Store</p>
+                    <p class="footer-tagline" data-i18n="footerTagline">Your Health, Our Priority • Genuine Healthcare Store</p>
                 </div>
                 <div class="footer-links">
                     <a href="#home" data-i18n="navHome">Home</a>
                     <a href="#services" data-i18n="navServices">Services</a>
+                    <a href="#medicines" data-i18n="navMedicines">Medicines</a>
                     <a href="#about" data-i18n="navAbout">About</a>
                     <a href="#contact" data-i18n="navContact">Contact</a>
+                    <a href="accounts/login.html" data-i18n="navAdmin">Admin</a>
                 </div>
             </div>
-            <p class="copyright" data-i18n="copyright">&copy; 2026 Rajiv Medical Hall. All Rights Reserved.</p>
+            <p class="copyright" data-i18n="copyright">© 2026 Rajiv Medical Hall. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- Toast Notification -->
+    <div id="storeToast" class="store-toast" role="status" aria-live="polite"></div>
+
+    <!-- Floating Cart Button & Slide-Over Order Drawer (placed before script so i18n translates immediately) -->
+    <button type="button" id="cartFab" class="cart-fab" aria-label="Open order cart" data-i18n-aria-label="cartFabAria" aria-controls="cartDrawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span data-i18n="cartBtnLabel">Cart</span>
+        <span id="cartFabCount" class="cart-fab-count">0</span>
+    </button>
+
+    <div id="cartBackdrop" class="cart-backdrop"></div>
+    <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Order Cart" data-i18n-aria-label="cartTitle" aria-hidden="true" inert>
+        <div class="cart-drawer-header">
+            <h2 data-i18n="cartTitle">Your Order Cart</h2>
+            <div class="cart-header-actions">
+                <button type="button" id="clearCartBtn" class="cart-clear-btn" data-i18n="cartClear">Clear</button>
+                <button type="button" id="cartCloseBtn" class="cart-close-btn" aria-label="Close cart" data-i18n-aria-label="cartCloseAria">&times;</button>
+            </div>
+        </div>
+
+        <div id="cartBody" class="cart-drawer-body">
+            <div id="orderConfirmation" class="order-confirmation hidden">
+                <div class="confirm-icon" aria-hidden="true">✓</div>
+                <h3 data-i18n="coDoneTitle">Order Placed!</h3>
+                <div class="order-id-box">
+                    <span data-i18n="coDoneIdLbl">Order ID</span>
+                    <strong id="orderConfirmCode">RMH-000000</strong>
+                    <button type="button" id="copyOrderCodeBtn" class="btn-copy-id" data-i18n="coCopyId">Copy</button>
+                </div>
+                <p id="orderConfirmMsg" class="confirm-msg"></p>
+                <div id="orderConfirmSummary" class="confirm-summary"></div>
+                <button type="button" id="orderConfirmTrackBtn" class="btn-primary btn-full" data-i18n="coDoneTrackBtn">Track This Order</button>
+                <button type="button" id="orderConfirmCloseBtn" class="btn-outline btn-full" data-i18n="coDoneClose">Continue Browsing</button>
+            </div>
+
+            <div id="cartActiveView">
+                <div id="cartItems" class="cart-items"></div>
+
+                <div id="cartSubtotalRow" class="cart-subtotal-row">
+                    <span data-i18n="cartTotalLabel">Total</span>
+                    <strong id="cartSubtotal">₹0</strong>
+                </div>
+
+                <form id="checkoutForm" class="checkout-form" novalidate>
+                    <h3 data-i18n="checkoutTitle">Order Details</h3>
+
+                    <div class="form-group">
+                        <label for="orderName" data-i18n="coNameLbl">Your Name *</label>
+                        <input id="orderName" type="text" autocomplete="name" placeholder="Full name" data-i18n-placeholder="coNamePh" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderPhone" data-i18n="coPhoneLbl">Mobile Number *</label>
+                        <input id="orderPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="10-digit mobile number" data-i18n-placeholder="coPhonePh" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderType" data-i18n="coTypeLbl">Pickup or Delivery</label>
+                        <select id="orderType">
+                            <option value="pickup" data-i18n="coTypePickup">Store Pickup</option>
+                            <option value="delivery" data-i18n="coTypeDelivery">Home Delivery</option>
+                        </select>
+                    </div>
+
+                    <div id="deliveryAddressGroup" class="form-group hidden">
+                        <label for="orderAddress" data-i18n="coAddrLbl">Delivery Address *</label>
+                        <textarea id="orderAddress" rows="2" placeholder="House/landmark, street, area..." data-i18n-placeholder="coAddrPh"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNote" data-i18n="coNoteLbl">Note (Optional)</label>
+                        <input id="orderNote" type="text" placeholder="Any extra instruction..." data-i18n-placeholder="coNotePh">
+                    </div>
+
+                    <p class="pay-note" data-i18n="coPayNote">Payment: Cash at store / Cash on Delivery.</p>
+                    <button type="submit" id="placeOrderBtn" class="btn-primary btn-full" data-i18n="coSubmit">Place Order</button>
+                    <p id="orderStatus" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </aside>
 
     <script>
         (function () {
             var translations = {
                 en: {
                     pageTitle: 'Rajiv Medical Hall | Your Health, Our Priority',
+                    skipToContent: 'Skip to main content',
                     brandName: 'Rajiv Medical Hall',
                     brandTagline: 'Your Health, Our Priority',
+                    menuToggleAria: 'Toggle navigation',
                     navHome: 'Home',
                     navServices: 'Services',
+                    navMedicines: 'Medicines',
                     navAbout: 'About',
                     navContact: 'Contact',
+                    navAdmin: 'Admin',
                     heroBadge: 'Open Daily • 6:00 AM – 9:00 PM',
+                    heroOpenNow: 'Open Now • Until 9:00 PM',
+                    heroClosedNow: 'Closed Now • Opens at 6:00 AM',
                     heroHeading: 'Trusted Medicines & Daily Health Care',
                     heroDesc: 'Rajiv Medical Hall offers genuine medicines and everyday health products for families in Bishrampur, with friendly service and fair prices.',
-                    heroBtnServices: 'Our Services',
-                    heroBtnContact: 'Visit Our Store',
+                    heroBtnMeds: 'Browse Medicines',
+                    heroBtnContact: 'Visit or Call Store',
                     trustBoxTitle: 'Why Customers Trust Us',
                     trust1Title: 'Genuine Medicines',
                     trust1Desc: 'Original products from trusted suppliers',
@@ -359,6 +518,48 @@
                     srv2Desc: 'First-aid items, personal care, and family health products.',
                     srv3Title: 'Helpful Support',
                     srv3Desc: 'Clear guidance at the counter to help you find what you need.',
+                    medsEyebrow: 'Available Stock',
+                    medsTitle: 'Available Medicines',
+                    medsSubtitle: 'Search medicines, add to cart, and place your order directly online.',
+                    medsSearchLabel: 'Search medicines',
+                    medsSearchPh: 'Search medicine name or use...',
+                    medsSortLabel: 'Sort medicines',
+                    sortName: 'Name (A–Z)',
+                    sortPriceLow: 'Price: Low to High',
+                    sortPriceHigh: 'Price: High to Low',
+                    medsHelpText: 'Need a medicine not listed here?',
+                    medsHelpLink: 'Call or contact us',
+                    trackTitle: 'Track Your Order',
+                    trackSubtitle: 'Enter your Order ID and mobile number to check your order status.',
+                    trackCodeLbl: 'Order ID',
+                    trackCodePh: 'e.g. RMH-123456',
+                    trackPhoneLbl: 'Mobile Number',
+                    trackBtn: 'Check Status',
+                    cartBtnLabel: 'Cart',
+                    cartFabAria: 'Open order cart',
+                    cartCloseAria: 'Close cart',
+                    cartTitle: 'Your Order Cart',
+                    cartClear: 'Clear',
+                    cartTotalLabel: 'Total',
+                    checkoutTitle: 'Order Details',
+                    coNameLbl: 'Your Name *',
+                    coNamePh: 'Full name',
+                    coPhoneLbl: 'Mobile Number *',
+                    coPhonePh: '10-digit mobile number',
+                    coTypeLbl: 'Pickup or Delivery',
+                    coTypePickup: 'Store Pickup',
+                    coTypeDelivery: 'Home Delivery',
+                    coAddrLbl: 'Delivery Address *',
+                    coAddrPh: 'House/landmark, street, area...',
+                    coNoteLbl: 'Note (Optional)',
+                    coNotePh: 'Any extra instruction...',
+                    coPayNote: 'Payment: Cash at store / Cash on Delivery.',
+                    coSubmit: 'Place Order',
+                    coDoneTitle: 'Order Placed!',
+                    coDoneIdLbl: 'Order ID',
+                    coCopyId: 'Copy',
+                    coDoneTrackBtn: 'Track This Order',
+                    coDoneClose: 'Continue Browsing',
                     aboutEyebrow: 'About Us',
                     aboutTitle: 'About Rajiv Medical Hall',
                     aboutSubtitle: 'Serving Bishrampur with care and honesty.',
@@ -384,31 +585,39 @@
                     valHours: '6:00 AM – 9:00 PM (Open Daily)',
                     btnMaps: 'Open in Google Maps',
                     btnCall: 'Call Store',
+                    btnWhatsApp: 'WhatsApp',
                     formTitle: 'Send an Enquiry',
                     lblName: 'Your Name',
                     phName: 'Full name',
                     lblMessage: 'Message',
                     phMessage: 'Write your enquiry...',
-                    btnSubmit: 'Send Enquiry',
+                    btnSubmit: 'Send on WhatsApp',
                     errForm: 'Please fill in your name and message.',
-                    okForm: 'Opening WhatsApp to send your enquiry...',
+                    okFormPrefix: 'Ready to send! ',
+                    okFormLink: 'Tap here to open WhatsApp',
                     footerBrand: '+ Rajiv Medical Hall',
                     footerTagline: 'Your Health, Our Priority • Genuine Healthcare Store',
                     copyright: '© 2026 Rajiv Medical Hall. All Rights Reserved.'
                 },
                 hi: {
                     pageTitle: 'राजीव मेडिकल हॉल | आपका स्वास्थ्य, हमारी प्राथमिकता',
+                    skipToContent: 'मुख्य सामग्री पर जाएं',
                     brandName: 'राजीव मेडिकल हॉल',
                     brandTagline: 'आपका स्वास्थ्य, हमारी प्राथमिकता',
+                    menuToggleAria: 'मेनू खोलें या बंद करें',
                     navHome: 'होम',
                     navServices: 'सेवाएँ',
+                    navMedicines: 'दवाइयाँ',
                     navAbout: 'हमारे बारे में',
                     navContact: 'संपर्क',
+                    navAdmin: 'एडमिन',
                     heroBadge: 'प्रतिदिन खुला • सुबह 6:00 – रात 9:00 बजे',
+                    heroOpenNow: 'अभी खुला है • रात 9:00 बजे तक',
+                    heroClosedNow: 'अभी बंद है • सुबह 6:00 बजे खुलेगा',
                     heroHeading: 'विश्वसनीय दवाइयाँ और दैनिक स्वास्थ्य सेवा',
                     heroDesc: 'राजीव मेडिकल हॉल विश्रामपुर के परिवारों को सही कीमत और विनम्र सेवा के साथ असली दवाइयाँ और दैनिक स्वास्थ्य उत्पाद उपलब्ध कराता है।',
-                    heroBtnServices: 'हमारी सेवाएँ',
-                    heroBtnContact: 'स्टोर पर आएं',
+                    heroBtnMeds: 'दवाइयाँ देखें',
+                    heroBtnContact: 'स्टोर पर आएं या कॉल करें',
                     trustBoxTitle: 'ग्राहक हम पर भरोसा क्यों करते हैं',
                     trust1Title: 'असली दवाइयाँ',
                     trust1Desc: 'विश्वसनीय आपूर्तिकर्ताओं से प्राप्त असली उत्पाद',
@@ -433,6 +642,48 @@
                     srv2Desc: 'प्राथमिक उपचार सामग्री, व्यक्तिगत देखभाल और पारिवारिक स्वास्थ्य उत्पाद।',
                     srv3Title: 'सहायक मार्गदर्शन',
                     srv3Desc: 'काउंटर पर आपकी जरूरत के अनुसार स्पष्ट और सरल सहायता।',
+                    medsEyebrow: 'उपलब्ध स्टॉक',
+                    medsTitle: 'उपलब्ध दवाइयाँ',
+                    medsSubtitle: 'दवाइयाँ खोजें, कार्ट में जोड़ें और सीधे वेबसाइट से ऑर्डर करें।',
+                    medsSearchLabel: 'दवाइयाँ खोजें',
+                    medsSearchPh: 'दवाई का नाम या उपयोग खोजें...',
+                    medsSortLabel: 'दवाइयाँ क्रमबद्ध करें',
+                    sortName: 'नाम (A–Z)',
+                    sortPriceLow: 'कीमत: कम से ज्यादा',
+                    sortPriceHigh: 'कीमत: ज्यादा से कम',
+                    medsHelpText: 'कोई दवाई सूची में नहीं दिख रही?',
+                    medsHelpLink: 'कॉल या संपर्क करें',
+                    trackTitle: 'अपना ऑर्डर ट्रैक करें',
+                    trackSubtitle: 'ऑर्डर की स्थिति देखने के लिए अपना ऑर्डर आईडी और मोबाइल नंबर डालें।',
+                    trackCodeLbl: 'ऑर्डर आईडी',
+                    trackCodePh: 'जैसे RMH-123456',
+                    trackPhoneLbl: 'मोबाइल नंबर',
+                    trackBtn: 'स्थिति देखें',
+                    cartBtnLabel: 'कार्ट',
+                    cartFabAria: 'ऑर्डर कार्ट खोलें',
+                    cartCloseAria: 'कार्ट बंद करें',
+                    cartTitle: 'आपका ऑर्डर कार्ट',
+                    cartClear: 'खाली करें',
+                    cartTotalLabel: 'कुल राशि',
+                    checkoutTitle: 'ऑर्डर विवरण',
+                    coNameLbl: 'आपका नाम *',
+                    coNamePh: 'पूरा नाम',
+                    coPhoneLbl: 'मोबाइल नंबर *',
+                    coPhonePh: '10 अंकों का मोबाइल नंबर',
+                    coTypeLbl: 'पिकअप या डिलीवरी',
+                    coTypePickup: 'स्टोर से लें',
+                    coTypeDelivery: 'होम डिलीवरी',
+                    coAddrLbl: 'डिलीवरी का पता *',
+                    coAddrPh: 'मकान/पहचान, गली, क्षेत्र...',
+                    coNoteLbl: 'अतिरिक्त संदेश (वैकल्पिक)',
+                    coNotePh: 'कोई अन्य निर्देश...',
+                    coPayNote: 'भुगतान: स्टोर पर या डिलीवरी के समय नकद।',
+                    coSubmit: 'ऑर्डर करें',
+                    coDoneTitle: 'ऑर्डर हो गया!',
+                    coDoneIdLbl: 'ऑर्डर आईडी',
+                    coCopyId: 'कॉपी',
+                    coDoneTrackBtn: 'ऑर्डर ट्रैक करें',
+                    coDoneClose: 'बंद करें और आगे देखें',
                     aboutEyebrow: 'हमारे बारे में',
                     aboutTitle: 'राजीव मेडिकल हॉल के बारे में',
                     aboutSubtitle: 'देखभाल और ईमानदारी के साथ विश्रामपुर की सेवा में।',
@@ -458,14 +709,16 @@
                     valHours: 'सुबह 6:00 – रात 9:00 बजे (प्रतिदिन खुला)',
                     btnMaps: 'Google Maps पर देखें',
                     btnCall: 'स्टोर पर कॉल करें',
+                    btnWhatsApp: 'WhatsApp',
                     formTitle: 'संदेश भेजें',
                     lblName: 'आपका नाम',
                     phName: 'पूरा नाम',
                     lblMessage: 'संदेश',
                     phMessage: 'अपना संदेश लिखें...',
-                    btnSubmit: 'संदेश भेजें',
+                    btnSubmit: 'WhatsApp पर भेजें',
                     errForm: 'कृपया अपना नाम और संदेश भरें।',
-                    okForm: 'आपका संदेश भेजने के लिए WhatsApp खोला जा रहा है...',
+                    okFormPrefix: 'संदेश तैयार है! ',
+                    okFormLink: 'WhatsApp खोलने के लिए यहाँ दबाएं',
                     footerBrand: '+ राजीव मेडिकल हॉल',
                     footerTagline: 'आपका स्वास्थ्य, हमारी प्राथमिकता • विश्वसनीय मेडिकल स्टोर',
                     copyright: '© 2026 राजीव मेडिकल हॉल। सर्वाधिकार सुरक्षित।'
@@ -483,6 +736,30 @@
             } catch (err) {}
 
             var langBtns = document.querySelectorAll('.lang-btn');
+
+            function updateStoreOpenBadge() {
+                var dict = translations[currentLang];
+                var dot = document.getElementById('storeStatusDot');
+                var text = document.getElementById('storeStatusText');
+                if (!dot || !text) return;
+
+                try {
+                    var parts = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'Asia/Kolkata',
+                        hour: 'numeric',
+                        hour12: false
+                    }).formatToParts(new Date());
+                    var hourPart = parts.find(function (p) { return p.type === 'hour'; });
+                    var hour = hourPart ? Number(hourPart.value) % 24 : 12;
+                    var isOpen = hour >= 6 && hour < 21;
+                    dot.classList.toggle('is-open', isOpen);
+                    dot.classList.toggle('is-closed', !isOpen);
+                    text.textContent = isOpen ? dict.heroOpenNow : dict.heroClosedNow;
+                } catch (err) {
+                    dot.classList.remove('is-open', 'is-closed');
+                    text.textContent = dict.heroBadge;
+                }
+            }
 
             function applyLanguage(lang) {
                 currentLang = lang === 'hi' ? 'hi' : 'en';
@@ -505,6 +782,15 @@
                     }
                 });
 
+                document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+                    var key = el.getAttribute('data-i18n-aria-label');
+                    if (dict[key] !== undefined) {
+                        el.setAttribute('aria-label', dict[key]);
+                    }
+                });
+
+                updateStoreOpenBadge();
+
                 langBtns.forEach(function (btn) {
                     var active = btn.getAttribute('data-lang') === currentLang;
                     btn.classList.toggle('active', active);
@@ -520,6 +806,8 @@
                 try {
                     localStorage.setItem(STORAGE_KEY, currentLang);
                 } catch (err) {}
+
+                window.dispatchEvent(new CustomEvent('rmh:langchange', { detail: currentLang }));
             }
 
             langBtns.forEach(function (btn) {
@@ -529,20 +817,36 @@
             });
 
             applyLanguage(currentLang);
+            setInterval(updateStoreOpenBadge, 60000);
 
             var toggle = document.getElementById('menuToggle');
             var nav = document.getElementById('primaryNav');
 
+            function closeMobileNav() {
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+
             toggle.addEventListener('click', function () {
                 var isOpen = nav.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', isOpen);
+                toggle.setAttribute('aria-expanded', String(isOpen));
             });
 
             nav.querySelectorAll('a').forEach(function (link) {
-                link.addEventListener('click', function () {
-                    nav.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                });
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                    closeMobileNav();
+                }
+            });
+
+            window.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && nav.classList.contains('open')) {
+                    closeMobileNav();
+                    toggle.focus();
+                }
             });
 
             var sections = document.querySelectorAll('main section[id]');
@@ -563,24 +867,46 @@
             document.getElementById('enquiryForm').addEventListener('submit', function (e) {
                 e.preventDefault();
                 var dict = translations[currentLang];
-                var name = document.getElementById('name').value.trim();
-                var message = document.getElementById('message').value.trim();
+                var nameInput = document.getElementById('name');
+                var messageInput = document.getElementById('message');
+                var name = nameInput.value.trim();
+                var message = messageInput.value.trim();
                 var status = document.getElementById('formStatus');
 
-                if (!name || !message) {
+                if (!name) {
                     status.textContent = dict.errForm;
                     status.className = 'form-status error';
+                    nameInput.focus();
                     return;
                 }
 
-                status.textContent = dict.okForm;
-                status.className = 'form-status success';
+                if (!message) {
+                    status.textContent = dict.errForm;
+                    status.className = 'form-status error';
+                    messageInput.focus();
+                    return;
+                }
+
                 var text = encodeURIComponent('Hello Rajiv Medical Hall,\nName: ' + name + '\nMessage: ' + message);
-                window.open('https://wa.me/916202526393?text=' + text, '_blank', 'noopener,noreferrer');
+                var waUrl = 'https://wa.me/916202526393?text=' + text;
+
+                status.textContent = '';
+                status.className = 'form-status success';
+                status.appendChild(document.createTextNode(dict.okFormPrefix));
+                var waLink = document.createElement('a');
+                waLink.href = waUrl;
+                waLink.target = '_blank';
+                waLink.rel = 'noopener noreferrer';
+                waLink.className = 'status-wa-link';
+                waLink.textContent = dict.okFormLink;
+                status.appendChild(waLink);
+
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
                 this.reset();
             });
         })();
     </script>
+    <script type="module" src="medicines.js"></script>
 </body>
 
 </html>

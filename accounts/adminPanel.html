@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Rajiv Medical Hall</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="accounts.css">
+</head>
+
+<body class="accounts-page">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand">
+                <img src="../logo.png" alt="Rajiv Medical Hall logo" class="brand-logo" width="44" height="44">
+                <span class="brand-text">
+                    <span class="brand-title">Rajiv Medical Hall</span>
+                    <span class="brand-sub">Admin Panel</span>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <a href="../index.html#medicines" class="btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">View Storefront</a>
+                <button id="loginButton" type="button" class="btn-primary btn-sm panel-hidden">Log In</button>
+                <button id="logoutButton" type="button" class="btn-outline btn-sm panel-hidden">Log Out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="accounts-main">
+        <div class="container">
+            <div id="statusMessage" class="status-banner" role="status" aria-live="polite"></div>
+
+            <!-- Logged-out state -->
+            <section id="loggedOutSection" class="card auth-card panel-hidden">
+                <h3>Admin Sign In Required</h3>
+                <p>Please log in with your administrator account to manage medicines and customer orders.</p>
+                <a href="./login.html" class="btn-primary">Go to Log In</a>
+            </section>
+
+            <!-- Logged-in dashboard -->
+            <div id="dashboardContent" class="admin-shell panel-hidden">
+                <aside class="admin-sidebar" aria-label="Admin Navigation">
+                    <p class="sidebar-label">Management</p>
+                    <nav class="sidebar-nav" role="tablist">
+                        <button type="button" id="tabBtn-overview" class="side-btn active" data-tab="overview" role="tab" aria-selected="true" aria-controls="tab-overview">
+                            <span>Overview</span>
+                        </button>
+                        <button type="button" id="tabBtn-medicines" class="side-btn" data-tab="medicines" role="tab" aria-selected="false" aria-controls="tab-medicines">
+                            <span>Medicines</span>
+                            <span class="nav-count" id="navMedCount">0</span>
+                        </button>
+                        <button type="button" id="tabBtn-orders" class="side-btn" data-tab="orders" role="tab" aria-selected="false" aria-controls="tab-orders">
+                            <span>Orders</span>
+                            <span class="nav-count" id="navOrderCount">0</span>
+                        </button>
+                        <button type="button" id="tabBtn-form" class="side-btn" data-tab="form" role="tab" aria-selected="false" aria-controls="tab-form">
+                            <span id="navFormLabel">Add Medicine</span>
+                        </button>
+                    </nav>
+                    <div class="sidebar-footer" id="adminEmail">Signed in as Admin</div>
+                </aside>
+
+                <div class="admin-content">
+                    <!-- Overview Tab -->
+                    <section id="tab-overview" role="tabpanel" aria-labelledby="tabBtn-overview">
+                        <div class="section-bar">
+                            <div>
+                                <h2>Dashboard Overview</h2>
+                                <p>Quick summary of your medicines catalog and customer orders.</p>
+                            </div>
+                            <button type="button" id="refreshAllBtn" class="btn-ghost btn-sm">Refresh Data</button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-label">Total Medicines</span>
+                                <span class="stat-value" id="statTotal">0</span>
+                                <span class="stat-sub" id="statAvgPrice">Avg: ₹0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Active Medicines</span>
+                                <span class="stat-value" id="statActive">0</span>
+                                <span class="stat-sub" id="statHiddenSub">0 hidden</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Pending Orders</span>
+                                <span class="stat-value" id="statPending">0</span>
+                                <span class="stat-sub" id="statTotalOrdersSub">0 total orders</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Completed Sales</span>
+                                <span class="stat-value" id="statRevenue">₹0</span>
+                                <span class="stat-sub" id="statCompletedSub">0 completed</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-grid">
+
+                        <div class="card">
+                                <h3>Recent Orders</h3>
+                                <div class="table-wrap">
+                                    <table style="min-width: 420px;">
+                                        <thead>
+                                            <tr>
+                                                <th>Order</th>
+                                                <th>Customer</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentOrdersBody">
+                                            <tr><td colspan="4" class="empty-cell">Loading...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        <div class="card">
+                                <h3>Quick Actions</h3>
+                                <div class="quick-actions-grid">
+                                    <button type="button" class="btn-primary btn-sm" id="qaAddMed">+ Add New Medicine</button>
+                                    <button type="button" class="btn-ghost btn-sm" id="qaViewOrders">Manage Customer Orders</button>
+                                    <button type="button" class="btn-ghost btn-sm" id="qaExportMeds">Export Medicines CSV</button>
+                                    <a href="../index.html#medicines" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">Preview Live Storefront</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Medicines Tab -->
+                    <section id="tab-medicines" class="panel-hidden" role="tabpanel" aria-labelledby="tabBtn-medicines">
+                        <div class="section-bar">
+                            <div>
+                                <h2>Medicines Catalog</h2>
+                                <p>Add, edit, sort, hide, or bulk-manage products shown online.</p>
+                            </div>
+                            <div class="header-actions">
+                                <button type="button" id="exportMedsBtn" class="btn-ghost btn-sm">Export CSV</button>
+                                <button type="button" id="newMedBtn" class="btn-primary btn-sm">+ Add Medicine</button>
+                            </div>
+                        </div>
+
+                        <div id="stockSetupNotice" class="status-banner warn panel-hidden">
+                            The <strong>stock_qty</strong> column is not set up in Supabase yet. Run <code>accounts/supabase-setup.sql</code> in Supabase SQL Editor once to enable live stock tracking.
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <input type="search" id="searchInput" placeholder="Search by ID, name, or description..." aria-label="Search medicines">
+                                <select id="statusFilter" aria-label="Filter medicines by status">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active Only</option>
+                                    <option value="hidden">Hidden Only</option>
+                                    <option value="low-stock">Low Stock (≤5)</option>
+                                    <option value="out-of-stock">Out of Stock (0)</option>
+                                </select>
+                                <select id="sortSelect" aria-label="Sort medicines">
+                                    <option value="newest">Newest First</option>
+                                    <option value="name-asc">Name (A–Z)</option>
+                                    <option value="price-asc">Price (Low–High)</option>
+                                    <option value="price-desc">Price (High–Low)</option>
+                                </select>
+                                <button type="button" id="refreshButton" class="btn-ghost btn-sm">Refresh</button>
+                            </div>
+
+                            <div id="bulkBar" class="bulk-bar panel-hidden">
+                                <span id="bulkCount">0 selected</span>
+                                <div class="action-group">
+                                    <button type="button" id="bulkShowBtn" class="btn-primary btn-xs">Show</button>
+                                    <button type="button" id="bulkHideBtn" class="btn-ghost btn-xs">Hide</button>
+                                    <button type="button" id="bulkDeleteBtn" class="btn-danger btn-xs">Delete</button>
+                                    <button type="button" id="bulkClearBtn" class="btn-ghost btn-xs">Clear</button>
+                                </div>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" aria-label="Select all medicines"></th>
+                                            <th>Medicine</th>
+                                            <th>Description</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recordsTableBody">
+                                        <tr><td colspan="7" class="empty-cell">Loading medicines...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Orders Tab -->
+                    <section id="tab-orders" class="panel-hidden" role="tabpanel" aria-labelledby="tabBtn-orders">
+                        <div class="section-bar">
+                            <div>
+                                <div class="orders-title-row">
+                                    <h2>Customer Orders</h2>
+                                    <span id="liveIndicator" class="live-pill" aria-live="polite">
+                                        <span class="live-dot" aria-hidden="true"></span>
+                                        <span id="liveIndicatorText">Connecting...</span>
+                                    </span>
+                                </div>
+                                <p>New website orders appear here automatically. Update status or call the customer.</p>
+                            </div>
+                            <div class="header-actions">
+                                <button type="button" id="soundToggleBtn" class="btn-ghost btn-sm" aria-pressed="true">Sound: On</button>
+                                <button type="button" id="exportOrdersBtn" class="btn-ghost btn-sm">Export CSV</button>
+                                <button type="button" id="refreshOrdersBtn" class="btn-ghost btn-sm">Refresh</button>
+                            </div>
+                        </div>
+
+                        <div id="ordersSetupNotice" class="status-banner warn panel-hidden">
+                            The <strong>orders</strong> table is not set up in Supabase yet. Run <code>accounts/supabase-setup.sql</code> in Supabase SQL Editor once to enable online ordering.
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <input type="search" id="orderSearchInput" placeholder="Search order ID, customer name, or phone..." aria-label="Search orders">
+                                <select id="orderStatusFilter" aria-label="Filter orders by status">
+                                    <option value="all">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="ready">Ready</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Order</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Fulfillment</th>
+                                            <th>Total</th>
+                                            <th>Status &amp; Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTableBody">
+                                        <tr><td colspan="6" class="empty-cell">Loading orders...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Add / Edit Form Tab -->
+                    <section id="tab-form" class="panel-hidden" role="tabpanel" aria-labelledby="tabBtn-form">
+                        <div class="section-bar">
+                            <div>
+                                <h2 id="formHeading">Add New Medicine</h2>
+                                <p>Enter medicine details carefully. Active items appear immediately on the storefront.</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <form id="recordForm" novalidate>
+                                <div class="form-grid-3">
+                                    <div class="form-group">
+                                        <label for="medicineNameInput">Medicine Name *</label>
+                                        <input type="text" id="medicineNameInput" placeholder="e.g. Dolo 650mg" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="medicinePriceInput">Price (INR ₹) *</label>
+                                        <input type="number" id="medicinePriceInput" min="0" step="0.01" placeholder="e.g. 30" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="medicineStockInput">Stock Quantity *</label>
+                                        <input type="number" id="medicineStockInput" min="0" step="1" value="0" placeholder="e.g. 25" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="medicineDescriptionInput">Description *</label>
+                                    <textarea id="medicineDescriptionInput" rows="3" placeholder="Short description for customers..." required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="medicineImageFile">Upload Medicine Photo (optional)</label>
+                                    <input type="file" id="medicineImageFile" accept="image/jpeg,image/png,image/webp">
+                                    <p class="field-hint">JPG, PNG, or WebP (max 2 MB). Photos are stored in Supabase Storage.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="medicineImageInput">Or Image URL (optional)</label>
+                                    <input type="url" id="medicineImageInput" placeholder="https://example.com/medicine.jpg">
+                                    <div id="imagePreviewWrap" class="image-preview-wrap panel-hidden">
+                                        <img id="imagePreview" class="image-preview" alt="Medicine preview">
+                                        <button type="button" id="removeImageBtn" class="btn-ghost btn-xs">Remove Image</button>
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-row">
+                                    <input type="checkbox" id="medicineActiveInput" checked>
+                                    <label for="medicineActiveInput">Visible on main website (Active)</label>
+                                </div>
+
+                                <div id="duplicateWarning" class="status-banner warn panel-hidden"></div>
+
+                                <div class="form-actions">
+                                    <button type="submit" id="submitRecordButton" class="btn-primary">Save Medicine</button>
+                                    <button type="button" id="cancelEditButton" class="btn-ghost btn-sm">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2026 Rajiv Medical Hall. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>
