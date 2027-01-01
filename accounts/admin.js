@@ -565,18 +565,7 @@ function renderOrders() {
 
     ordersSetupNotice.classList.add('panel-hidden');
 
-    const q = orderSearchInput.value.trim().toLowerCase();
-    const filter = orderStatusFilter.value;
-
-    const filtered = orders.filter((o) => {
-        if (filter !== 'all' && o.status !== filter) return false;
-        if (!q) return true;
-        return (
-            String(o.order_code || '').toLowerCase().includes(q) ||
-            String(o.customer_name || '').toLowerCase().includes(q) ||
-            String(o.customer_phone || '').toLowerCase().includes(q)
-        );
-    });
+    const filtered = getFilteredOrders();
 
     if (filtered.length === 0) {
         const row = document.createElement('tr');
@@ -673,13 +662,19 @@ function renderOrders() {
             grp.append(sel);
         }
 
+        const printBtn = document.createElement('button');
+        printBtn.type = 'button';
+        printBtn.className = 'btn-ghost btn-xs';
+        printBtn.textContent = 'Print';
+        printBtn.addEventListener('click', () => printSingleOrder(o));
+
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn-danger btn-xs';
         delBtn.textContent = 'Delete';
         delBtn.addEventListener('click', () => deleteOrder(o, delBtn));
 
-        grp.append(delBtn);
+        grp.append(printBtn, delBtn);
         cAct.appendChild(grp);
 
         row.append(cOrder, cCust, cItems, cFulfill, cTotal, cAct);
@@ -937,48 +932,255 @@ async function deleteOrder(order, btn) {
     await loadOrders();
 }
 
-function downloadCsv(filename, rows) {
+const printArea = document.getElementById('printArea');
+
+function getFilteredOrders() {
+    const q = orderSearchInput.value.trim().toLowerCase();
+    const filter = orderStatusFilter.value;
+    return orders.filter((o) => {
+        if (filter !== 'all' && o.status !== filter) return false;
+        if (!q) return true;
+        return (
+            String(o.order_code || '').toLowerCase().includes(q) ||
+            String(o.customer_name || '').toLowerCase().includes(q) ||
+            String(o.customer_phone || '').toLowerCase().includes(q)
+        );
+    });
+}
+
+function createPrintHeader(title, subtitle) {
+    const header = document.createElement('div');
+    header.className = 'print-header';
+
+    const store = document.createElement('h1');
+    store.textContent = 'Rajiv Medical Hall';
+
+    const addr = document.createElement('p');
+    addr.className = 'print-store-meta';
+    addr.textContent = 'Near Police Station, Block Road, Bisrampur, Sordiha, Jharkhand • Ph: +91 62025 26393, +91 96614 83872';
+
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+
+    const sub = document.createElement('p');
+    sub.className = 'print-sub';
+    const stamp = new Date().toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+    sub.textContent = `${subtitle} • Printed: ${stamp}`;
+
+    header.append(store, addr, heading, sub);
+    return header;
+}
+
+function triggerPrint(title, node) {
+    if (!printArea) return;
+    printArea.innerHTML = '';
+    printArea.appendChild(node);
+
+    const prevTitle = document.title;
+    document.title = title;
+    window.print();
+    setTimeout(() => {
+        document.title = prevTitle;
+    }, 300);
+}
+
+function printMedicinesReport() {
+    const rows = getFilteredMedicines();
     if (!rows.length) {
-        showToast('Nothing to export.', 'error');
+        showToast('No medicines to print.', 'error');
         return;
     }
-    const headers = Object.keys(rows[0]);
-    const escape = (v) => {
-        let s = typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v ?? '');
-        if (/^[=+\-@\t\r]/.test(s)) {
-            s = `'${s}`;
-        }
-        return `"${s.replace(/"/g, '""')}"`;
-    };
-    const csv = [headers.join(','), ...rows.map((r) => headers.map((h) => escape(r[h])).join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast(`Exported ${filename}`, 'success');
+
+    const wrap = document.createElement('div');
+    const filterLabel = statusFilter.value === 'all' ? 'All statuses' : statusFilter.options[statusFilter.selectedIndex].text;
+    wrap.appendChild(createPrintHeader('Medicines Catalog & Stock Report', `${rows.length} medicine(s) • ${filterLabel}`));
+
+    const table = document.createElement('table');
+    table.className = 'print-table';
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    ['ID', 'Medicine Name', 'Description', 'Price', 'Stock', 'Status'].forEach((label) => {
+        const th = document.createElement('th');
+        th.textContent = label;
+        headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    for (const m of rows) {
+        const tr = document.createElement('tr');
+        const cells = [
+            `#${m.id}`,
+            m.name || '',
+            m.description || '',
+            formatPrice(m.price),
+            stockAvailable ? String(Math.max(0, Math.floor(Number(m.stock_qty || 0)))) : '—',
+            m.is_active ? 'Active' : 'Hidden'
+        ];
+        cells.forEach((val, idx) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            if (idx === 3 || idx === 4) td.className = 'print-nowrap';
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+
+    triggerPrint('Rajiv Medical Hall - Medicines List', wrap);
 }
 
-function exportMedicinesCsv() {
-    downloadCsv(
-        'rajiv-medical-hall-medicines.csv',
-        medicines.map(({ id, name, description, price, stock_qty, is_active, image_path, created_at }) => ({
-            id, name, description, price, stock_qty, is_active, image_path, created_at
-        }))
-    );
+function printOrdersReport() {
+    if (!ordersAvailable) {
+        showToast('Orders table is not set up yet.', 'error');
+        return;
+    }
+    const rows = getFilteredOrders();
+    if (!rows.length) {
+        showToast('No orders to print.', 'error');
+        return;
+    }
+
+    const totalSum = rows.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+    const filterLabel = orderStatusFilter.value === 'all' ? 'All orders' : orderStatusFilter.options[orderStatusFilter.selectedIndex].text;
+
+    const wrap = document.createElement('div');
+    wrap.appendChild(createPrintHeader(
+        'Customer Orders Report',
+        `${rows.length} order(s) • ${filterLabel} • Total: ${formatPrice(totalSum)}`
+    ));
+
+    const table = document.createElement('table');
+    table.className = 'print-table';
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    ['Order & Date', 'Customer', 'Items', 'Fulfillment', 'Total', 'Status'].forEach((label) => {
+        const th = document.createElement('th');
+        th.textContent = label;
+        headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    for (const o of rows) {
+        const tr = document.createElement('tr');
+
+        const c1 = document.createElement('td');
+        c1.textContent = `${o.order_code}${o.created_at ? `\n${formatDate(o.created_at)}` : ''}`;
+        c1.className = 'print-preline print-nowrap';
+
+        const c2 = document.createElement('td');
+        c2.textContent = `${o.customer_name || ''}\n${o.customer_phone || ''}`;
+        c2.className = 'print-preline print-nowrap';
+
+        const c3 = document.createElement('td');
+        const items = Array.isArray(o.items) ? o.items : [];
+        c3.textContent = items.map((it) => `${it.name || 'Item'} × ${Number(it.qty || 0)} (${formatPrice(Number(it.price || 0) * Number(it.qty || 0))})`).join('\n');
+        if (o.note) c3.textContent += `\nNote: ${o.note}`;
+        c3.className = 'print-preline';
+
+        const c4 = document.createElement('td');
+        c4.textContent = o.order_type === 'delivery'
+            ? `Home Delivery${o.delivery_address ? `\n${o.delivery_address}` : ''}`
+            : 'Store Pickup';
+        c4.className = 'print-preline';
+
+        const c5 = document.createElement('td');
+        c5.textContent = formatPrice(o.total_amount);
+        c5.className = 'print-nowrap';
+
+        const c6 = document.createElement('td');
+        c6.textContent = String(o.status || 'pending').replace(/^./, (ch) => ch.toUpperCase());
+        c6.className = 'print-nowrap';
+
+        tr.append(c1, c2, c3, c4, c5, c6);
+        tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+
+    triggerPrint('Rajiv Medical Hall - Orders Report', wrap);
 }
 
-function exportOrdersCsv() {
-    downloadCsv(
-        'rajiv-medical-hall-orders.csv',
-        orders.map(({ order_code, created_at, customer_name, customer_phone, order_type, delivery_address, note, total_amount, status, items }) => ({
-            order_code, created_at, customer_name, customer_phone, order_type, delivery_address, note, total_amount, status, items
-        }))
-    );
+function printSingleOrder(order) {
+    const wrap = document.createElement('div');
+    wrap.className = 'print-receipt';
+    wrap.appendChild(createPrintHeader(`Order Slip: ${order.order_code}`, `Status: ${String(order.status || 'pending').toUpperCase()}`));
+
+    const info = document.createElement('div');
+    info.className = 'print-info-grid';
+    const fields = [
+        ['Customer', order.customer_name || '—'],
+        ['Phone', order.customer_phone || '—'],
+        ['Date', formatDate(order.created_at) || '—'],
+        ['Type', order.order_type === 'delivery' ? 'Home Delivery' : 'Store Pickup']
+    ];
+    if (order.order_type === 'delivery' && order.delivery_address) {
+        fields.push(['Address', order.delivery_address]);
+    }
+    if (order.note) {
+        fields.push(['Note', order.note]);
+    }
+    for (const [k, v] of fields) {
+        const row = document.createElement('p');
+        const label = document.createElement('strong');
+        label.textContent = `${k}: `;
+        row.append(label, document.createTextNode(v));
+        info.appendChild(row);
+    }
+    wrap.appendChild(info);
+
+    const table = document.createElement('table');
+    table.className = 'print-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Medicine', 'Price', 'Qty', 'Amount'].forEach((lbl) => {
+        const th = document.createElement('th');
+        th.textContent = lbl;
+        hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    const items = Array.isArray(order.items) ? order.items : [];
+    for (const it of items) {
+        const tr = document.createElement('tr');
+        const qty = Number(it.qty || 0);
+        const price = Number(it.price || 0);
+        [it.name || 'Item', formatPrice(price), String(qty), formatPrice(price * qty)].forEach((val, idx) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            if (idx > 0) td.className = 'print-nowrap';
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+
+    const total = document.createElement('p');
+    total.className = 'print-grand-total';
+    total.textContent = `Total Amount: ${formatPrice(order.total_amount)}  (Cash at store / COD)`;
+    wrap.appendChild(total);
+
+    const foot = document.createElement('p');
+    foot.className = 'print-footer-note';
+    foot.textContent = 'Thank you for choosing Rajiv Medical Hall — Your Health, Our Priority.';
+    wrap.appendChild(foot);
+
+    triggerPrint(`Order ${order.order_code} - Rajiv Medical Hall`, wrap);
 }
 
 // Wire events
@@ -1013,10 +1215,11 @@ document.getElementById('refreshAllBtn').addEventListener('click', async () => {
 });
 document.getElementById('qaAddMed').addEventListener('click', () => { resetForm(); showTab('form'); medicineNameInput.focus(); });
 document.getElementById('qaViewOrders').addEventListener('click', () => showTab('orders'));
-document.getElementById('qaExportMeds').addEventListener('click', exportMedicinesCsv);
+document.getElementById('qaPrintMeds').addEventListener('click', printMedicinesReport);
+document.getElementById('qaPrintOrders').addEventListener('click', printOrdersReport);
 document.getElementById('newMedBtn').addEventListener('click', () => { resetForm(); showTab('form'); medicineNameInput.focus(); });
-document.getElementById('exportMedsBtn').addEventListener('click', exportMedicinesCsv);
-document.getElementById('exportOrdersBtn').addEventListener('click', exportOrdersCsv);
+document.getElementById('printMedsBtn').addEventListener('click', printMedicinesReport);
+document.getElementById('printOrdersBtn').addEventListener('click', printOrdersReport);
 
 document.getElementById('refreshButton').addEventListener('click', async () => {
     await loadMedicines();

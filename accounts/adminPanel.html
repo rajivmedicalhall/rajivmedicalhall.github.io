@@ -126,7 +126,8 @@
                                 <div class="quick-actions-grid">
                                     <button type="button" class="btn-primary btn-sm" id="qaAddMed">+ Add New Medicine</button>
                                     <button type="button" class="btn-ghost btn-sm" id="qaViewOrders">Manage Customer Orders</button>
-                                    <button type="button" class="btn-ghost btn-sm" id="qaExportMeds">Export Medicines CSV</button>
+                                    <button type="button" class="btn-ghost btn-sm" id="qaPrintMeds">Print Medicines List</button>
+                                    <button type="button" class="btn-ghost btn-sm" id="qaPrintOrders">Print Orders Report</button>
                                     <a href="../index.html#medicines" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">Preview Live Storefront</a>
                                 </div>
                             </div>
@@ -141,7 +142,7 @@
                                 <p>Add, edit, sort, hide, or bulk-manage products shown online.</p>
                             </div>
                             <div class="header-actions">
-                                <button type="button" id="exportMedsBtn" class="btn-ghost btn-sm">Export CSV</button>
+                                <button type="button" id="printMedsBtn" class="btn-ghost btn-sm">Print / PDF</button>
                                 <button type="button" id="newMedBtn" class="btn-primary btn-sm">+ Add Medicine</button>
                             </div>
                         </div>
@@ -215,7 +216,7 @@
                             </div>
                             <div class="header-actions">
                                 <button type="button" id="soundToggleBtn" class="btn-ghost btn-sm" aria-pressed="true">Sound: On</button>
-                                <button type="button" id="exportOrdersBtn" class="btn-ghost btn-sm">Export CSV</button>
+                                <button type="button" id="printOrdersBtn" class="btn-ghost btn-sm">Print / PDF</button>
                                 <button type="button" id="refreshOrdersBtn" class="btn-ghost btn-sm">Refresh</button>
                             </div>
                         </div>
@@ -331,6 +332,8 @@
             <p class="copyright">&copy; 2026 Rajiv Medical Hall. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <div id="printArea" class="print-area" aria-hidden="true"></div>
 
     <script type="module" src="admin.js"></script>
 </body>
